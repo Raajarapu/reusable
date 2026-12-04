@@ -1,4 +1,5 @@
-name: caller-workflow
+
+name: Call AWS Reusable Workflow
 
 on:
   push:
@@ -10,9 +11,10 @@ permissions:
   contents: read
 
 jobs:
-  call-test:
-    uses: ./.github/workflows/reusable.yaml
+  aws-access:
+    uses: Raajarapu/reusable/.github/workflows/aws-reusable.yml@main
+
     with:
-      name: "Raajarapu"
-    secrets:
-      my_secret: ${{ secrets.MY_SECRET }}
+      aws-role-arn: ${{ vars.AWS_ROLE_ARN }}
+      aws-region: ${{ vars.AWS_REGION }}
+      s3-bucket: ${{ vars.S3_BUCKET }}
