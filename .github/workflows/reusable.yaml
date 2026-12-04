@@ -3,9 +3,9 @@ on:
   workflow_call:
     inputs:
       name:
-      description: Enter name 
-      required: true
-      type: string
+        description: Enter name 
+        required: true
+        type: string
 jobs:
   greatings:
     runs-on: ubuntu-latest
