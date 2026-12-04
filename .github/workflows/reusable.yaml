@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: test-greet 
-        run: echo "HI ${{input.name}} Welcome to reusable workflow" 
+        run: echo "HI ${{inputs.name}} Welcome to reusable workflow" 
