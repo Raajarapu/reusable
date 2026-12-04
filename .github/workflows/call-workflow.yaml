@@ -5,3 +5,5 @@ jobs:
     uses: ./.github/workflows/reusable.yaml
     with:
       name: "Raajarapu"
+    secrets:
+      my_secret: ${{ secrets.MY_SECRET }}
