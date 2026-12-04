@@ -1,5 +1,14 @@
-name: caller-workflow 
-on: push
+name: caller-workflow
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   call-test:
     uses: ./.github/workflows/reusable.yaml
@@ -7,7 +16,3 @@ jobs:
       name: "Raajarapu"
     secrets:
       my_secret: ${{ secrets.MY_SECRET }}
-
-    permissions:
-      id-token: write
-      contents: read
