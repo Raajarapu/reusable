@@ -3,12 +3,21 @@ on:
   workflow_call:
     inputs:
       name:
-        description: Enter name 
+        description: Enter name
         required: true
         type: string
+    secrets:
+      my_secret:
+        description: The secret to use
+        required: true
 jobs:
   greatings:
     runs-on: ubuntu-latest
     steps:
       - name: test-greet 
-        run: echo "HI ${{inputs.name}} Welcome to reusable workflow" 
+        run: echo "HI ${{inputs.name}}" 
+      - name: Use secret safely
+        env:
+          MY_SECRET: ${{ secrets.my_secret }}
+        run: |
+          echo "Secret is available"
