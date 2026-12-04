@@ -1,6 +1,9 @@
 name: reusable-workflow
 on: 
   workflow_call:
+permissions:
+  id-token: write
+  contents: read
     inputs:
       name:
         description: Enter name
