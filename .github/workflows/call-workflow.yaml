@@ -7,3 +7,7 @@ jobs:
       name: "Raajarapu"
     secrets:
       my_secret: ${{ secrets.MY_SECRET }}
+
+    permissions:
+      id-token: write
+      contents: read
