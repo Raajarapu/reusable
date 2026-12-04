@@ -3,3 +3,5 @@ on: push
 jobs:
   call-test:
     uses: ./.github/workflows/reusable.yaml
+    with:
+      - name: "Raajarapu"
