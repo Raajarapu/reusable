@@ -1,0 +1,39 @@
+
+name: AWS Reusable Workflow
+
+on:
+  workflow_call:
+    inputs:
+      aws-role-arn:
+        description: AWS IAM Role ARN
+        required: true
+        type: string
+      aws-region:
+        description: AWS Region
+        required: true
+        type: string
+      s3-bucket:
+        description: S3 Bucket Name
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  access-s3:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ inputs.aws-role-arn }}
+          aws-region: ${{ inputs.aws-region }}
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      - name: List S3 Bucket
+        run: aws s3 ls s3://${{ inputs.s3-bucket }}
